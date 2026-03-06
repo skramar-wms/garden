@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<!-- saved from url=(0072)file:///C:/Users/SuzyWoodley/Downloads/school-garden-proposal%20(1).html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Garden Program Proposal</title>
+<link href="./School Garden Program Proposal_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --soil: #3d2b1f;
+    --moss: #4a6741;
+    --sage: #7a9e73;
+    --leaf: #a8c49e;
+    --cream: #f5f0e8;
+    --sun: #d4a843;
+    --bark: #8b6347;
+    --mist: #e8ede4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--soil);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Decorative background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(122,158,115,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(74,103,65,0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  header {
+    background-color: var(--moss);
+    color: var(--cream);
+    padding: 4rem 2rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '🌱';
+    position: absolute;
+    font-size: 12rem;
+    opacity: 0.06;
+    top: -2rem;
+    left: -2rem;
+    line-height: 1;
+  }
+
+  header::after {
+    content: '🌿';
+    position: absolute;
+    font-size: 10rem;
+    opacity: 0.06;
+    bottom: -1rem;
+    right: -1rem;
+    line-height: 1;
+  }
+
+  .header-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+
+  .header-sub {
+    font-size: 1rem;
+    color: var(--leaf);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* Section layout */
+  section {
+    padding: 3rem 0;
+    border-bottom: 1px solid rgba(74,103,65,0.15);
+  }
+
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1.2rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 1.8rem;
+    height: 2px;
+    background: var(--sage);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--soil);
+    margin-bottom: 1rem;
+    line-height: 1.25;
+  }
+
+  p { margin-bottom: 0.85rem; color: #4a3a2e; }
+  p:last-child { margin-bottom: 0; }
+
+  /* Schedule cards */
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+  }
+
+  .schedule-card {
+    background: white;
+    border: 1.5px solid var(--leaf);
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .schedule-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--moss);
+    border-radius: 12px 0 0 12px;
+  }
+
+  .schedule-card .icon { font-size: 1.6rem; margin-bottom: 0.6rem; display: block; }
+  .schedule-card .time { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--moss); }
+  .schedule-card .desc { font-size: 0.85rem; color: #6a5a4e; margin-top: 0.25rem; }
+
+  /* Highlighted callout */
+  .callout {
+    background: var(--mist);
+    border-left: 4px solid var(--sage);
+    border-radius: 0 10px 10px 0;
+    padding: 1.1rem 1.4rem;
+    margin: 1.2rem 0;
+    font-size: 0.93rem;
+    color: var(--soil);
+  }
+
+  /* Proposal items */
+  .proposal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.4rem;
+  }
+
+  .proposal-item {
+    background: white;
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid rgba(122,158,115,0.3);
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+  }
+
+  .proposal-item .icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .proposal-item .text strong { display: block; font-weight: 500; color: var(--soil); margin-bottom: 0.2rem; font-size: 0.9rem; }
+  .proposal-item .text span { font-size: 0.83rem; color: #6a5a4e; }
+
+  /* Supplies list */
+  .supplies-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+  }
+
+  .supply-tag {
+    background: white;
+    border: 1.5px solid var(--leaf);
+    color: var(--moss);
+    border-radius: 999px;
+    padding: 0.35rem 1rem;
+    font-size: 0.83rem;
+    font-weight: 500;
+  }
+
+  /* Curriculum steps */
+  .steps {
+    margin-top: 1.4rem;
+    counter-reset: step;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    background: white;
+    border-radius: 10px;
+    padding: 0.85rem 1.2rem;
+    border: 1px solid rgba(122,158,115,0.25);
+  }
+
+  .step-num {
+    background: var(--moss);
+    color: white;
+    border-radius: 50%;
+    width: 1.6rem;
+    height: 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .step span { font-size: 0.88rem; color: #4a3a2e; }
+
+  /* Links */
+  .link-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: white;
+    border: 1px solid rgba(122,158,115,0.3);
+    border-radius: 10px;
+    padding: 1rem 1.3rem;
+    margin-bottom: 0.75rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .link-card:hover {
+    border-color: var(--sage);
+    box-shadow: 0 2px 12px rgba(74,103,65,0.12);
+  }
+
+  .link-card .link-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .link-card .link-title { font-weight: 500; font-size: 0.9rem; color: var(--moss); display: block; }
+  .link-card .link-desc { font-size: 0.8rem; color: #6a5a4e; }
+  .link-card .link-arrow { margin-left: auto; color: var(--sage); font-size: 1.1rem; flex-shrink: 0; }
+
+  /* Support section */
+  .support-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.2rem;
+  }
+
+  .support-card {
+    background: var(--moss);
+    color: white;
+    border-radius: 12px;
+    padding: 1.4rem 1.5rem;
+  }
+
+  .support-card .s-icon { font-size: 1.8rem; margin-bottom: 0.6rem; display: block; }
+  .support-card .s-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.4rem; }
+  .support-card .s-text { font-size: 0.83rem; color: var(--leaf); line-height: 1.5; }
+
+  /* Budget table */
+  .budget-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.4rem;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(122,158,115,0.25);
+  }
+
+  .budget-table th {
+    background: var(--moss);
+    color: white;
+    text-align: left;
+    padding: 0.85rem 1.2rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .budget-table td {
+    padding: 0.85rem 1.2rem;
+    font-size: 0.88rem;
+    color: #4a3a2e;
+    border-bottom: 1px solid rgba(122,158,115,0.12);
+  }
+
+  .budget-table tr:last-child td { border-bottom: none; }
+  .budget-table tr:nth-child(even) td { background: var(--mist); }
+
+  .budget-table .range {
+    font-weight: 500;
+    color: var(--moss);
+    white-space: nowrap;
+  }
+
+  .budget-total td {
+    background: var(--soil) !important;
+    color: white !important;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    border-bottom: none !important;
+  }
+
+  .budget-total .range {
+    color: var(--leaf) !important;
+  }
+
+  .savings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.8rem;
+    margin-top: 1.2rem;
+  }
+
+  .savings-item {
+    background: white;
+    border: 1px solid rgba(122,158,115,0.25);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+  }
+
+  .savings-item .s-ico { font-size: 1.2rem; flex-shrink: 0; }
+  .savings-item .s-txt { font-size: 0.82rem; color: #4a3a2e; line-height: 1.5; }
+  .savings-item .s-txt strong { display: block; color: var(--moss); margin-bottom: 0.2rem; font-size: 0.83rem; }
+
+  .budget-highlight {
+    background: linear-gradient(135deg, var(--moss), #3a5533);
+    color: white;
+    border-radius: 12px;
+    padding: 1.5rem 1.8rem;
+    margin-top: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .budget-highlight .bh-icon { font-size: 2.2rem; flex-shrink: 0; }
+  .budget-highlight .bh-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.2rem; }
+  .budget-highlight .bh-text { font-size: 0.85rem; color: var(--leaf); line-height: 1.5; }
+
+  @media (max-width: 600px) {
+    .savings-grid { grid-template-columns: 1fr; }
+    .budget-highlight { flex-direction: column; text-align: center; }
+  }
+
+  /* Garden diagram */
+  .diagram-wrap {
+    margin-top: 1.4rem;
+    background: white;
+    border: 1px solid rgba(122,158,115,0.3);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .diagram-wrap svg { width: 100%; height: auto; display: block; }
+  .diagram-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    padding: 1.2rem 1.4rem;
+    border-top: 1px solid rgba(122,158,115,0.2);
+    background: var(--mist);
+  }
+  .diagram-stat { display: flex; flex-direction: column; align-items: center; flex: 1; min-width: 90px; }
+  .diagram-stat .dval { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--moss); font-weight: 700; }
+  .diagram-stat .dlbl { font-size: 0.72rem; color: #7a5a4e; text-transform: uppercase; letter-spacing: 0.08em; text-align: center; }
+  .diagram-legend { display: flex; flex-wrap: wrap; gap: 1rem; padding: 0.8rem 1.4rem; border-top: 1px solid rgba(122,158,115,0.15); }
+  .diagram-legend-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; color: #4a3a2e; }
+  .dleg-box { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid rgba(0,0,0,0.12); flex-shrink: 0; }
+
+  /* Footer */
+  footer {
+    background: var(--soil);
+    color: var(--leaf);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 600px) {
+    .schedule-grid, .proposal-grid, .support-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-tag">School Program Proposal</div>
+    <h1>Garden Class Initiative</h1>
+    <p class="header-sub">Connecting students with the natural world through hands-on, curriculum-linked gardening</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- Schedule -->
+  <section>
+    <div class="section-label">Structure</div>
+    <h2>Class Schedule Options</h2>
+    <p>The Garden Class is flexible in format to fit school scheduling needs. Two options are available:</p>
+    <div class="schedule-grid">
+      <div class="schedule-card">
+        <span class="icon">📅</span>
+        <div class="time">Once a Week</div>
+        <div class="desc">2-hour sessions — deeper, uninterrupted time in the garden</div>
+      </div>
+      <div class="schedule-card">
+        <span class="icon">🗓️</span>
+        <div class="time">Twice a Week</div>
+        <div class="desc">1.5-hour sessions — more frequent touchpoints with plants</div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:1.4rem;">
+      🌧️ <strong>All-weather learning:</strong> The class will go out in rain. In winter months, sessions can be held in the <strong>greenhouse room</strong>, keeping learning continuous year-round. Seeds can also be started in the greenhouse room in the orange building.
+    </div>
+  </section>
+
+  <!-- Proposal -->
+  <section>
+    <div class="section-label">Setup Proposal</div>
+    <h2>Garden Infrastructure</h2>
+    <p>A phased, practical setup to get the garden running on asphalt or in dedicated beds:</p>
+    <div class="proposal-grid">
+      <div class="proposal-item">
+        <div class="icon">🪴</div>
+        <div class="text">
+          <strong>5 Raised Beds to Start</strong>
+          <span>On asphalt initially; permanent garden beds preferred long-term</span>
+        </div>
+      </div>
+      <div class="proposal-item">
+        <div class="icon">🏡</div>
+        <div class="text">
+          <strong>10 Greenhouse Covers</strong>
+          <span>Ideally 10 greenhouse-style covers — one per raised bed. <a href="https://cedarplanters.com/products/greenhouse-cover?currency=USD&amp;variant=42897433133244" target="_blank" style="color:var(--moss);">View product →</a></span>
+        </div>
+      </div>
+      <div class="proposal-item">
+        <div class="icon">💧</div>
+        <div class="text">
+          <strong>Drip Irrigation</strong>
+          <span>Drip system preferred; hose-connect irrigation as a minimum</span>
+        </div>
+      </div>
+      <div class="proposal-item">
+        <div class="icon">🌻</div>
+        <div class="text">
+          <strong>Seed Starting</strong>
+          <span>Seeds started indoors in the greenhouse room in the orange building</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Garden Layout Diagram -->
+  <section>
+    <div class="section-label">Garden Layout</div>
+    <h2>Overhead Plan View — 10 Beds (3×6 ft)</h2>
+    <p>Two columns of five raised beds with a central walkway and access paths between each bed. Greenhouse covers sit on every bed, and drip lines run along the base of each column.</p>
+
+    <div class="diagram-wrap">
+      <svg viewBox="0 0 680 580" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="psoil" patternUnits="userSpaceOnUse" width="8" height="8">
+            <rect width="8" height="8" fill="#5a7a4a"></rect>
+            <circle cx="2" cy="2" r="0.8" fill="#4a6a3a" opacity="0.6"></circle>
+            <circle cx="6" cy="5" r="0.6" fill="#3d5a30" opacity="0.5"></circle>
+            <circle cx="4" cy="7" r="0.5" fill="#6a8a5a" opacity="0.4"></circle>
+          </pattern>
+          <pattern id="pgreenhouse" patternUnits="userSpaceOnUse" width="12" height="12">
+            <rect width="12" height="12" fill="rgba(180,220,180,0.35)"></rect>
+            <line x1="0" y1="0" x2="12" y2="0" stroke="rgba(100,160,100,0.3)" stroke-width="0.5"></line>
+            <line x1="0" y1="0" x2="0" y2="12" stroke="rgba(100,160,100,0.3)" stroke-width="0.5"></line>
+          </pattern>
+          <filter id="pbedshadow" x="-5%" y="-5%" width="115%" height="120%">
+            <fedropshadow dx="0" dy="2" stdDeviation="2" flood-color="#2a1a0a" flood-opacity="0.18"></fedropshadow>
+          </filter>
+        </defs>
+
+        <!-- Background -->
+        <rect width="680" height="580" fill="#c9b89e" rx="12"></rect>
+
+        <!-- Header bar -->
+        <rect x="0" y="0" width="680" height="46" fill="#4a6741" rx="12"></rect>
+        <rect x="0" y="30" width="680" height="16" fill="#4a6741"></rect>
+        <text x="340" y="28" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="500" fill="white" letter-spacing="2" opacity="0.9">OVERHEAD PLAN VIEW — 10 RAISED BEDS · 3 FT × 6 FT EACH</text>
+
+        <!-- Garden area bg -->
+        <rect x="30" y="56" width="620" height="498" fill="#c0d4b8" rx="8" opacity="0.35"></rect>
+
+        <!-- Column labels -->
+        <text x="190" y="84" text-anchor="middle" font-family="Playfair Display, serif" font-size="14" font-weight="700" fill="#3d5a30">Column A</text>
+        <text x="490" y="84" text-anchor="middle" font-family="Playfair Display, serif" font-size="14" font-weight="700" fill="#3d5a30">Column B</text>
+
+        <!-- Central walkway -->
+        <rect x="255" y="90" width="170" height="472" fill="#c8d8c0" opacity="0.22" rx="4"></rect>
+        <line x1="340" y1="100" x2="340" y2="560" stroke="#9ab890" stroke-width="1" stroke-dasharray="6,4" opacity="0.45"></line>
+        <text x="340" y="340" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#6a7a60" letter-spacing="1" transform="rotate(-90,340,340)">MAIN WALKWAY (3 ft)</text>
+
+        <!-- Dimension labels -->
+        <line x1="75" y1="96" x2="245" y2="96" stroke="#8b6347" stroke-width="1" stroke-dasharray="3,2"></line>
+        <text x="160" y="93" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#8b6347">6 ft</text>
+        <line x1="60" y1="110" x2="60" y2="176" stroke="#8b6347" stroke-width="1" stroke-dasharray="3,2"></line>
+        <text x="48" y="148" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#8b6347" transform="rotate(-90,48,148)">3 ft</text>
+
+        <!-- ===== COLUMN A BEDS ===== -->
+        <!-- A1 -->
+        <g filter="url(#pbedshadow)">
+          <rect x="75" y="100" width="170" height="66" fill="url(#psoil)" rx="4"></rect>
+          <rect x="75" y="100" width="170" height="66" fill="url(#pgreenhouse)" rx="4"></rect>
+          <rect x="75" y="100" width="170" height="66" fill="none" stroke="#3d5a30" stroke-width="2.5" rx="4"></rect>
+          <rect x="75" y="100" width="170" height="7" fill="#8b6347" rx="4" opacity="0.7"></rect>
+          <rect x="75" y="159" width="170" height="7" fill="#6b4a2e" opacity="0.5"></rect>
+          <rect x="75" y="100" width="7" height="66" fill="#8b6347" opacity="0.5"></rect>
+          <rect x="238" y="100" width="7" height="66" fill="#6b4a2e" opacity="0.4"></rect>
+        </g>
+        <text x="160" y="137" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="500" fill="white" opacity="0.92">Bed A1</text>
+        <text x="160" y="151" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#d4f0c8" opacity="0.8">3 × 6 ft</text>
+        <text x="160" y="197" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#6a7a60">— access path —</text>
+
+        <!-- A2 -->
+        <g filter="url(#pbedshadow)">
+          <rect x="75" y="204" width="170" height="66" fill="url(#psoil)" rx="4"></rect>
+          <rect x="75" y="204" width="170" height="66" fill="url(#pgreenhouse)" rx="4"></rect>
+          <rect x="75" y="204" width="170" height="66" fill="none" stroke="#3d5a30" stroke-width="2.5" rx="4"></rect>
+          <rect x="75" y="204" width="170" height="7" fill="#8b6347" rx="4" opacity="0.7"></rect>
+          <rect x="75" y="263" width="170" height="7" fill="#6b4a2e" opacity="0.5"></rect>
+          <rect x="75" y="204" width="7" height="66" fill="#8b6347" opacity="0.5"></rect>
+          <rect x="238" y="204" width="7" height="66" fill="#6b4a2e" opacity="0.4"></rect>
+        </g>
+        <text x="160" y="241" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="500" fill="white" opacity="0.92">Bed A2</text>
+        <text x="160" y="255" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#d4f0c8" opacity="0.8">3 × 6 ft</text>
+        <text x="160" y="301" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#6a7a60">— access path —</text>
+
+        <!-- A3 -->
+        <g filter="url(#pbedshadow)">
+          <rect x="75" y="308" width="170" height="66" fill="url(#psoil)" rx="4"></rect>
+          <rect x="75" y="308" width="170" height="66" fill="url(#pgreenhouse)" rx="4"></rect>
+          <rect x="75" y="308" width="170" height="66" fill="none" stroke="#3d5a30" stroke-width="2.5" rx="4"></rect>
+          <rect x="75" y="308" width="170" height="7" fill="#8b6347" rx="4" opacity="0.7"></rect>
+          <rect x="75" y="367" width="170" height="7" fill="#6b4a2e" opacity="0.5"></rect>
+          <rect x="75" y="308" width="7" height="66" fill="#8b6347" opacity="0.5"></rect>
+          <rect x="238" y="308" width="7" height="66" fill="#6b4a2e" opacity="0.4"></rect>
+        </g>
+        <text x="160" y="345" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="500" fill="white" opacity="0.92">Bed A3</text>
+        <text x="160" y="359" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#d4f0c8" opacity="0.8">3 × 6 ft</text>
+        <text x="160" y="405" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#6a7a60">— access path —</text>
+
+        <!-- A4 -->
+        <g filter="url(#pbedshadow)">
+          <rect x="75" y="412" width="170" height="66" fill="url(#psoil)" rx="4"></rect>
+          <rect x="75" y="412" width="170" height="66" fill="url(#pgreenhouse)" rx="4"></rect>
+          <rect x="75" y="412" width="170" height="66" fill="none" stroke="#3d5a30" stroke-width="2.5" rx="4"></rect>
+          <rect x="75" y="412" width="170" height="7" fill="#8b6347" rx="4" opacity="0.7"></rect>
+          <rect x="75" y="471" width="170" height="7" fill="#6b4a2e" opacity="0.5"></rect>
+          <rect x="75" y="412" width="7" height="66" fill="#8b6347" opacity="0.5"></rect>
+          <rect x="238" y="412" width="7" height="66" fill="#6b4a2e" opacity="0.4"></rect>
+        </g>
+        <text x="160" y="449" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="500" fill="white" opacity="0.92">Bed A4</text>
+        <text x="160" y="463" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#d4f0c8" opacity="0.8">3 × 6 ft</text>
+        <text x="160" y="509" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#6a7a60">— access path —</text>
+
+        <!-- A5 -->
+        <g filter="url(#pbedshadow)">
+          <rect x="75" y="516" width="170" height="50" fill="url(#psoil)" rx="4"></rect>
+          <rect x="75" y="516" width="170" height="50" fill="url(#pgreenhouse)" rx="4"></rect>
+          <rect x="75" y="516" width="170" height="50" fill="none" stroke="#3d5a30" stroke-width="2.5" rx="4"></rect>
+          <rect x="75" y="516" width="170" height="7" fill="#8b6347" rx="4" opacity="0.7"></rect>
+          <rect x="75" y="559" width="170" height="7" fill="#6b4a2e" opacity="0.5"></rect>
+          <rect x="75" y="516" width="7" height="50" fill="#8b6347" opacity="0.5"></rect>
+          <rect x="238" y="516" width="7" height="50" fill="#6b4a2e" opacity="0.4"></rect>
+        </g>
+        <text x="160" y="544" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="500" fill="white" opacity="0.92">Bed A5</text>
+        <text x="160" y="558" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#d4f0c8" opacity="0.8">3 × 6 ft</text>
+
+        <!-- Drip line A -->
+        <line x1="75" y1="574" x2="245" y2="574" stroke="#4a8ab4" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7"></line>
+        <text x="160" y="571" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" fill="#4a8ab4">~ drip line</text>
+
+        <!-- ===== COLUMN B BEDS ===== -->
+        <!-- B1 -->
+        <g filter="url(#pbedshadow)">
+          <rect x="435" y="100" width="170" height="66" fill="url(#psoil)" rx="4"></rect>
+          <rect x="435" y="100" width="170" height="66" fill="url(#pgreenhouse)" rx="4"></rect>
+          <rect x="435" y="100" width="170" height="66" fill="none" stroke="#3d5a30" stroke-width="2.5" rx="4"></rect>
+          <rect x="435" y="100" width="170" height="7" fill="#8b6347" rx="4" opacity="0.7"></rect>
+          <rect x="435" y="159" width="170" height="7" fill="#6b4a2e" opacity="0.5"></rect>
+          <rect x="435" y="100" width="7" height="66" fill="#8b6347" opacity="0.5"></rect>
+          <rect x="598" y="100" width="7" height="66" fill="#6b4a2e" opacity="0.4"></rect>
+        </g>
+        <text x="520" y="137" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="500" fill="white" opacity="0.92">Bed B1</text>
+        <text x="520" y="151" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#d4f0c8" opacity="0.8">3 × 6 ft</text>
+        <text x="520" y="197" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#6a7a60">— access path —</text>
+
+        <!-- B2 -->
+        <g filter="url(#pbedshadow)">
+          <rect x="435" y="204" width="170" height="66" fill="url(#psoil)" rx="4"></rect>
+          <rect x="435" y="204" width="170" height="66" fill="url(#pgreenhouse)" rx="4"></rect>
+          <rect x="435" y="204" width="170" height="66" fill="none" stroke="#3d5a30" stroke-width="2.5" rx="4"></rect>
+          <rect x="435" y="204" width="170" height="7" fill="#8b6347" rx="4" opacity="0.7"></rect>
+          <rect x="435" y="263" width="170" height="7" fill="#6b4a2e" opacity="0.5"></rect>
+          <rect x="435" y="204" width="7" height="66" fill="#8b6347" opacity="0.5"></rect>
+          <rect x="598" y="204" width="7" height="66" fill="#6b4a2e" opacity="0.4"></rect>
+        </g>
+        <text x="520" y="241" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="500" fill="white" opacity="0.92">Bed B2</text>
+        <text x="520" y="255" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#d4f0c8" opacity="0.8">3 × 6 ft</text>
+        <text x="520" y="301" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#6a7a60">— access path —</text>
+
+        <!-- B3 -->
+        <g filter="url(#pbedshadow)">
+          <rect x="435" y="308" width="170" height="66" fill="url(#psoil)" rx="4"></rect>
+          <rect x="435" y="308" width="170" height="66" fill="url(#pgreenhouse)" rx="4"></rect>
+          <rect x="435" y="308" width="170" height="66" fill="none" stroke="#3d5a30" stroke-width="2.5" rx="4"></rect>
+          <rect x="435" y="308" width="170" height="7" fill="#8b6347" rx="4" opacity="0.7"></rect>
+          <rect x="435" y="367" width="170" height="7" fill="#6b4a2e" opacity="0.5"></rect>
+          <rect x="435" y="308" width="7" height="66" fill="#8b6347" opacity="0.5"></rect>
+          <rect x="598" y="308" width="7" height="66" fill="#6b4a2e" opacity="0.4"></rect>
+        </g>
+        <text x="520" y="345" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="500" fill="white" opacity="0.92">Bed B3</text>
+        <text x="520" y="359" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#d4f0c8" opacity="0.8">3 × 6 ft</text>
+        <text x="520" y="405" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#6a7a60">— access path —</text>
+
+        <!-- B4 -->
+        <g filter="url(#pbedshadow)">
+          <rect x="435" y="412" width="170" height="66" fill="url(#psoil)" rx="4"></rect>
+          <rect x="435" y="412" width="170" height="66" fill="url(#pgreenhouse)" rx="4"></rect>
+          <rect x="435" y="412" width="170" height="66" fill="none" stroke="#3d5a30" stroke-width="2.5" rx="4"></rect>
+          <rect x="435" y="412" width="170" height="7" fill="#8b6347" rx="4" opacity="0.7"></rect>
+          <rect x="435" y="471" width="170" height="7" fill="#6b4a2e" opacity="0.5"></rect>
+          <rect x="435" y="412" width="7" height="66" fill="#8b6347" opacity="0.5"></rect>
+          <rect x="598" y="412" width="7" height="66" fill="#6b4a2e" opacity="0.4"></rect>
+        </g>
+        <text x="520" y="449" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="500" fill="white" opacity="0.92">Bed B4</text>
+        <text x="520" y="463" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#d4f0c8" opacity="0.8">3 × 6 ft</text>
+        <text x="520" y="509" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#6a7a60">— access path —</text>
+
+        <!-- B5 -->
+        <g filter="url(#pbedshadow)">
+          <rect x="435" y="516" width="170" height="50" fill="url(#psoil)" rx="4"></rect>
+          <rect x="435" y="516" width="170" height="50" fill="url(#pgreenhouse)" rx="4"></rect>
+          <rect x="435" y="516" width="170" height="50" fill="none" stroke="#3d5a30" stroke-width="2.5" rx="4"></rect>
+          <rect x="435" y="516" width="170" height="7" fill="#8b6347" rx="4" opacity="0.7"></rect>
+          <rect x="435" y="559" width="170" height="7" fill="#6b4a2e" opacity="0.5"></rect>
+          <rect x="435" y="516" width="7" height="50" fill="#8b6347" opacity="0.5"></rect>
+          <rect x="598" y="516" width="7" height="50" fill="#6b4a2e" opacity="0.4"></rect>
+        </g>
+        <text x="520" y="544" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="500" fill="white" opacity="0.92">Bed B5</text>
+        <text x="520" y="558" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="9" fill="#d4f0c8" opacity="0.8">3 × 6 ft</text>
+
+        <!-- Drip line B -->
+        <line x1="435" y1="574" x2="605" y2="574" stroke="#4a8ab4" stroke-width="1.5" stroke-dasharray="4,3" opacity="0.7"></line>
+        <text x="520" y="571" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="8" fill="#4a8ab4">~ drip line</text>
+
+        <!-- North indicator -->
+        <text x="340" y="75" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="#8a9a80" letter-spacing="2">▲ NORTH</text>
+      </svg>
+
+      <div class="diagram-legend">
+        <div class="diagram-legend-item"><div class="dleg-box" style="background:#5a7a4a;"></div> Raised Bed (soil)</div>
+        <div class="diagram-legend-item"><div class="dleg-box" style="background:rgba(180,220,180,0.6); border-color:#6b8f5e;"></div> Greenhouse Cover</div>
+        <div class="diagram-legend-item"><div class="dleg-box" style="background:#c8d8c0;"></div> Walkway / Access Path</div>
+        <div class="diagram-legend-item"><div class="dleg-box" style="background:#4a8ab4; border-color:#4a8ab4;"></div> Drip Irrigation Line</div>
+      </div>
+
+      <div class="diagram-stats">
+        <div class="diagram-stat"><span class="dval">10</span><span class="dlbl">Raised Beds</span></div>
+        <div class="diagram-stat"><span class="dval">3×6 ft</span><span class="dlbl">Each Bed</span></div>
+        <div class="diagram-stat"><span class="dval">180 sq ft</span><span class="dlbl">Growing Area</span></div>
+        <div class="diagram-stat"><span class="dval">2 Columns</span><span class="dlbl">5 Beds Each</span></div>
+        <div class="diagram-stat"><span class="dval">~20×30 ft</span><span class="dlbl">Total Footprint</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Supplies -->
+  <section>
+    <div class="section-label">What We Need</div>
+    <h2>Upfront Supplies</h2>
+    <p>Each student should have their own tool. The following supplies are needed to launch the program:</p>
+    <div class="supplies-list">
+      <span class="supply-tag">🪣 Soil</span>
+      <span class="supply-tag">🪵 Garden Beds</span>
+      <span class="supply-tag">🏡 Greenhouse Tops</span>
+      <span class="supply-tag">🪏 Spades</span>
+      <span class="supply-tag">🌿 Small Garden Forks</span>
+      <span class="supply-tag">✂️ Clippers</span>
+      <span class="supply-tag">🧤 Gloves</span>
+      <span class="supply-tag">🪣 Buckets</span>
+      <span class="supply-tag">🔧 Tools per Student</span>
+    </div>
+    <div class="callout" style="margin-top:1.4rem;">
+      🤝 <strong>Year-round support needed:</strong> This program requires ongoing community and volunteer support to thrive beyond the initial setup.
+    </div>
+  </section>
+
+  <!-- Curriculum Resources -->
+  <section>
+    <div class="section-label">Curriculum &amp; Resources</div>
+    <h2>Getting Started Guides</h2>
+    <p>Excellent curriculum resources and frameworks for launching a successful school garden program:</p>
+
+    <a class="link-card" href="https://www.lifelab.org/" target="_blank">
+      <div class="link-icon">🌱</div>
+      <div>
+        <span class="link-title">Life Lab — Garden Curriculum &amp; Resources</span>
+        <span class="link-desc">Comprehensive curriculum, educator resources, and workshops (California-based)</span>
+      </div>
+      <div class="link-arrow">↗</div>
+    </a>
+
+    <a class="link-card" href="https://www.lifelab.org/resources/grant-searching" target="_blank">
+      <div class="link-icon">💰</div>
+      <div>
+        <span class="link-title">Life Lab — Grant Search Tool</span>
+        <span class="link-desc">Find funding opportunities for your school garden program</span>
+      </div>
+      <div class="link-arrow">↗</div>
+    </a>
+
+    <a class="link-card" href="https://static1.squarespace.com/static/64078857117eb646da32e217/t/644c70d8449d8b0409d9c153/1682731228115/CSGN_book_0.pdf" target="_blank">
+      <div class="link-icon">📖</div>
+      <div>
+        <span class="link-title">How to Start a School Garden — 98-Page Guide</span>
+        <span class="link-desc">Complete step-by-step handbook covering everything from admin approval to sustaining the garden</span>
+      </div>
+      <div class="link-arrow">↗</div>
+    </a>
+
+    <a class="link-card" href="https://content.ces.ncsu.edu/designing-your-school-garden-kindergarten-fifth-grade" target="_blank">
+      <div class="link-icon">📐</div>
+      <div>
+        <span class="link-title">Designing Your School Garden — K through 5th Grade</span>
+        <span class="link-desc">NC State Extension guide tailored for elementary school garden design</span>
+      </div>
+      <div class="link-arrow">↗</div>
+    </a>
+
+    <div class="section-label" style="margin-top:1.8rem;">98-Page Guide Covers</div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><span>Seeking administrative approval</span></div>
+      <div class="step"><div class="step-num">2</div><span>Creating a support network</span></div>
+      <div class="step"><div class="step-num">3</div><span>Identifying goals and linking the garden to your curriculum</span></div>
+      <div class="step"><div class="step-num">4</div><span>Designing the garden</span></div>
+      <div class="step"><div class="step-num">5</div><span>Identifying supply and funding needs</span></div>
+      <div class="step"><div class="step-num">6</div><span>Obtaining supplies and funds</span></div>
+      <div class="step"><div class="step-num">7</div><span>Planting the garden</span></div>
+      <div class="step"><div class="step-num">8</div><span>Maintaining the garden</span></div>
+      <div class="step"><div class="step-num">9</div><span>Sustaining the garden</span></div>
+    </div>
+  </section>
+
+  <!-- Budget -->
+  <section>
+    <div class="section-label">Startup Costs</div>
+    <h2>Estimated Budget</h2>
+    <p>Based on current pricing, here is a realistic startup budget for the 5-bed garden program. Costs reflect both DIY and kit-based approaches.</p>
+
+    <table class="budget-table">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Notes</th>
+          <th>Estimated Range</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>🪴 5 Raised Beds</td>
+          <td>DIY cedar (~$22/bed) or kit ($104–$210/bed)</td>
+          <td class="range">$150 – $750</td>
+        </tr>
+        <tr>
+          <td>🏡 Greenhouse Covers (5–10)</td>
+          <td>Cedar Planters covers, approx. $80–$120 each</td>
+          <td class="range">$400 – $600</td>
+        </tr>
+        <tr>
+          <td>🌱 Soil &amp; Compost</td>
+          <td>~20–25 bags per bed at ~$8.73/bag; buy in bulk</td>
+          <td class="range">$400 – $550</td>
+        </tr>
+        <tr>
+          <td>💧 Drip Irrigation</td>
+          <td>Per-bed kit covers up to 150 sq ft; $49–$75 each</td>
+          <td class="range">$250 – $375</td>
+        </tr>
+        <tr>
+          <td>🧤 Tools &amp; Supplies</td>
+          <td>Gloves, trowels, spades, forks, buckets, clippers, seeds</td>
+          <td class="range">$400 – $650</td>
+        </tr>
+        <tr>
+          <td>🛖 Storage</td>
+          <td>Tool shed or outdoor storage bin</td>
+          <td class="range">$150 – $300</td>
+        </tr>
+        <tr class="budget-total">
+          <td><strong>Total</strong></td>
+          <td>Recommended fundraising/grant target: <strong>$2,000–$2,500</strong></td>
+          <td class="range">$1,750 – $3,225</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="budget-highlight">
+      <div class="bh-icon">🎯</div>
+      <div>
+        <div class="bh-title">Recommended Fundraising Target: $2,000–$2,500</div>
+        <div class="bh-text">This covers all startup costs comfortably with contingency room. Annual ongoing costs (soil top-up, seeds, replacement tools) are significantly lower — typically $200–$400/year.</div>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top:1.8rem;">Ways to Reduce Costs</div>
+    <div class="savings-grid">
+      <div class="savings-item">
+        <div class="s-ico">🙋</div>
+        <div class="s-txt"><strong>Community Donations</strong>Ask families and local hardware stores to donate gently used tools, gloves, pots, and trowels.</div>
+      </div>
+      <div class="savings-item">
+        <div class="s-ico">🪵</div>
+        <div class="s-txt"><strong>DIY Raised Beds</strong>Build cedar beds from fence pickets for as little as $22 each instead of buying kits.</div>
+      </div>
+      <div class="savings-item">
+        <div class="s-ico">💰</div>
+        <div class="s-txt"><strong>Apply for Grants</strong>Use the Life Lab Grant Search Tool to find funding. Many school garden grants cover tools and infrastructure.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Support Needed -->
+  <section>
+    <div class="section-label">Ongoing Needs</div>
+    <h2>Support to Make It Thrive</h2>
+    <p>A successful school garden is a community effort. Here's what ongoing success looks like:</p>
+    <div class="support-grid">
+      <div class="support-card">
+        <span class="s-icon">🏫</span>
+        <div class="s-title">Administrative Buy-In</div>
+        <div class="s-text">School leadership support for scheduling, space, and resources is foundational to the program's longevity.</div>
+      </div>
+      <div class="support-card">
+        <span class="s-icon">🙌</span>
+        <div class="s-title">Community &amp; Volunteers</div>
+        <div class="s-text">Parent volunteers, local garden clubs, and community partners to help maintain the garden year-round.</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  School Garden Program Proposal &nbsp;•&nbsp; All links are active and open in a new tab
+</footer>
+
+
+
+</body></html>
